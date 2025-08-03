@@ -45,9 +45,7 @@ dump_time_hooks = func.Hooks(
         _on_Swap_called,
         lambda f: func.Hook(
             is_target=True,
-            before_run=_begin_measure(f),
-            after_run=_end_measure(f),
-            #before_run=_dump_time(f),
+            before_run=_dump_time(f),
         ),
     ],
 )
